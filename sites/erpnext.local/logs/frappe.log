@@ -1,0 +1,15 @@
+2026-01-09 16:25:50,108 ERROR frappe New Exception collected in error log
+Site: erpnext.local
+Form Dict: {'cmd': 'frappe.www.login.send_login_link', 'email': 'tempek@gmail.com'}
+2026-01-09 16:26:09,495 ERROR frappe New Exception collected in error log
+Site: erpnext.local
+Form Dict: {'cmd': 'frappe.core.doctype.user.user.reset_password', 'user': 'tempek@gmail.com'}
+2026-01-09 16:26:44,133 ERROR frappe New Exception collected in error log
+Site: erpnext.local
+Form Dict: {'user': 'tempek@gmail.com', 'cmd': 'frappe.core.doctype.user.user.reset_password'}
+2026-01-09 16:28:05,455 ERROR frappe New Exception collected in error log
+Site: erpnext.local
+Form Dict: {'cmd': 'frappe.core.doctype.user.user.reset_password', 'user': 'tempek@gmail.com'}
+2026-01-09 16:32:48,618 ERROR frappe New Exception collected in error log
+Site: erpnext.local
+Form Dict: {'cmd': 'frappe.www.login.send_login_link', 'email': 'tempek@gmail.com'}

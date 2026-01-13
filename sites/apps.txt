@@ -1,0 +1,6 @@
+frappe
+koperasi_app
+payments
+my_custom_app
+hrms
+erpnext

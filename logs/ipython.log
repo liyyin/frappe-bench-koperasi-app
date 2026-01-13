@@ -1,0 +1,54 @@
+2026-01-09 11:43:44,165 INFO ipython === bench console session ===
+2026-01-09 11:43:44,165 INFO ipython 1
+2026-01-09 11:43:44,165 INFO ipython 2
+2026-01-09 11:43:44,165 INFO ipython frappe.get_all("Module Def", fields=["module_name","app_name"])
+2026-01-09 11:43:44,165 INFO ipython === session end ===
+2026-01-09 13:04:22,004 INFO ipython === bench console session ===
+2026-01-09 13:04:22,006 INFO ipython import frappe
+
+ws = frappe.get_doc({
+    "doctype": "Workspace",
+    "name": "Koperasi",
+    "title": "Koperasi",
+    "module": "Koperasi",
+    "icon": "octicon octicon-organization",
+    "public": 1,
+    "is_hidden": 0,
+    "content": "[]"
+})
+
+ws.insert(ignore_permissions=True)
+frappe.db.commit()
+2026-01-09 13:04:22,006 INFO ipython import frappe
+
+ws = frappe.get_doc({
+    "doctype": "Workspace",
+    "name": "Koperasi",
+    "title": "Koperasi",
+    "module": "Koperasi",
+    "icon": "octicon octicon-organization",
+    "public": 1,
+    "is_hidden": 0,
+    "content": "[]"
+})
+
+ws.insert(ignore_permissions=True)
+frappe.db.commit()
+2026-01-09 13:04:22,007 INFO ipython import frappe
+
+ws = frappe.get_doc({
+    "doctype": "Workspace",
+    "title": "Koperasi",
+    "module": "Koperasi",
+    "icon": "octicon octicon-organization",
+    "public": 1,
+    "is_hidden": 0,
+    "content": "[]"
+})
+
+ws.insert(ignore_permissions=True)
+frappe.db.commit()
+2026-01-09 13:04:22,007 INFO ipython === session end ===
+2026-01-12 10:26:12,527 INFO ipython === bench console session ===
+2026-01-12 10:26:12,530 INFO ipython frappe.get_installed_apps()
+2026-01-12 10:26:12,530 INFO ipython === session end ===

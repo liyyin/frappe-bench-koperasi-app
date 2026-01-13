@@ -1,0 +1,290 @@
+2026-01-08 15:34:41,570 DEBUG cd frappe-bench && uv venv env --seed --python python3
+2026-01-08 15:34:43,851 LOG Getting frappe
+2026-01-08 15:34:43,851 DEBUG cd frappe-bench/apps && git clone https://github.com/frappe/frappe.git --branch version-15 --depth 1 --origin upstream
+2026-01-08 15:34:59,075 LOG Installing frappe
+2026-01-08 15:34:59,079 DEBUG cd /home/wicaksana/frappe-bench && uv pip install  --upgrade -e /home/wicaksana/frappe-bench/apps/frappe  --python /home/wicaksana/frappe-bench/env/bin/python
+2026-01-08 15:35:18,655 DEBUG cd /home/wicaksana/frappe-bench/apps/frappe && yarn install --check-files --verbose
+2026-01-08 15:35:42,298 DEBUG cd frappe-bench && bench build
+2026-01-08 15:35:42,454 INFO /usr/local/bin/bench build
+2026-01-08 15:36:10,810 LOG setting up backups
+2026-01-08 15:36:10,836 LOG backups were set up
+2026-01-08 15:36:10,836 INFO Bench frappe-bench initialized
+2026-01-08 15:36:24,228 INFO /usr/local/bin/bench get-app erpnext --branch version-15
+2026-01-08 15:36:24,904 LOG Getting erpnext
+2026-01-08 15:36:24,905 DEBUG cd ./apps && git clone https://github.com/frappe/erpnext.git --branch version-15 --depth 1 --origin upstream
+2026-01-08 15:36:39,792 LOG Installing erpnext
+2026-01-08 15:36:39,793 DEBUG cd /home/wicaksana/frappe-bench && uv pip install --quiet --upgrade -e /home/wicaksana/frappe-bench/apps/erpnext  --python /home/wicaksana/frappe-bench/env/bin/python
+2026-01-08 15:37:07,450 DEBUG cd /home/wicaksana/frappe-bench/apps/erpnext && yarn install --check-files
+2026-01-08 15:37:09,131 DEBUG bench build --app erpnext
+2026-01-08 15:37:09,349 INFO /usr/local/bin/bench build --app erpnext
+2026-01-08 15:37:16,726 INFO /usr/local/bin/bench get-app hrms --branch version-15
+2026-01-08 15:37:17,753 LOG Getting hrms
+2026-01-08 15:37:17,753 DEBUG cd ./apps && git clone https://github.com/frappe/hrms.git --branch version-15 --depth 1 --origin upstream
+2026-01-08 15:37:24,183 LOG Installing hrms
+2026-01-08 15:37:24,184 DEBUG cd /home/wicaksana/frappe-bench && uv pip install --quiet --upgrade -e /home/wicaksana/frappe-bench/apps/hrms  --python /home/wicaksana/frappe-bench/env/bin/python
+2026-01-08 15:37:25,004 DEBUG cd /home/wicaksana/frappe-bench/apps/hrms && yarn install --check-files
+2026-01-08 15:41:28,893 DEBUG bench build --app hrms
+2026-01-08 15:41:29,013 INFO /usr/local/bin/bench build --app hrms
+2026-01-08 15:41:54,530 INFO /usr/local/bin/bench get-app payments --branch version-15
+2026-01-08 15:41:55,214 LOG Getting payments
+2026-01-08 15:41:55,215 DEBUG cd ./apps && git clone https://github.com/frappe/payments.git --branch version-15 --depth 1 --origin upstream
+2026-01-08 15:41:56,473 LOG Installing payments
+2026-01-08 15:41:56,474 DEBUG cd /home/wicaksana/frappe-bench && uv pip install --quiet --upgrade -e /home/wicaksana/frappe-bench/apps/payments  --python /home/wicaksana/frappe-bench/env/bin/python
+2026-01-08 15:41:59,464 DEBUG bench build --app payments
+2026-01-08 15:41:59,582 INFO /usr/local/bin/bench build --app payments
+2026-01-08 15:42:15,506 INFO /usr/local/bin/bench new-site erpnext.local --mariadb-root-password 123 --admin-password admin --no-mariadb-socket
+2026-01-08 15:43:10,661 INFO /usr/local/bin/bench --site erpnext.local install-app erpnext
+2026-01-08 15:44:37,478 INFO /usr/local/bin/bench --site erpnext.local install-app hrms
+2026-01-08 15:47:12,344 INFO /usr/local/bin/bench setup redis
+2026-01-08 15:47:17,893 INFO /usr/local/bin/bench --site erpnext.local install-app erpnext hrms payments
+2026-01-08 15:47:24,784 INFO /usr/local/bin/bench set-config developer_mode 1
+2026-01-08 15:47:57,254 INFO /usr/local/bin/bench new-app my_custom_app --no-git
+2026-01-08 15:47:57,258 LOG creating new app my_custom_app
+2026-01-08 15:52:09,622 LOG Installing my_custom_app
+2026-01-08 15:52:09,624 DEBUG cd /home/wicaksana/frappe-bench && uv pip install --quiet --upgrade -e /home/wicaksana/frappe-bench/apps/my_custom_app  --python /home/wicaksana/frappe-bench/env/bin/python
+2026-01-08 15:52:10,362 DEBUG bench build --app my_custom_app
+2026-01-08 15:52:10,476 INFO /usr/local/bin/bench build --app my_custom_app
+2026-01-08 15:52:12,854 INFO /usr/local/bin/bench --site erpnext.local install-app my_custom_app
+2026-01-08 15:52:16,256 INFO /usr/local/bin/bench use erpnext.local
+2026-01-08 15:52:16,899 INFO /usr/local/bin/bench set-config developer_mode 1
+2026-01-08 15:52:32,661 INFO /usr/local/bin/bench --site erpnext.local list-apps
+2026-01-08 15:52:33,421 INFO /usr/local/bin/bench get-config developer_mode
+2026-01-08 15:53:49,644 INFO /usr/local/bin/bench start
+2026-01-08 15:53:49,941 INFO /usr/local/bin/bench schedule
+2026-01-08 15:53:49,945 INFO /usr/local/bin/bench worker
+2026-01-08 15:53:49,947 INFO /usr/local/bin/bench watch
+2026-01-08 15:53:49,952 INFO /usr/local/bin/bench serve --port 8000
+2026-01-08 16:20:08,202 INFO /usr/local/bin/bench --site erpnext.local mariadb
+2026-01-08 16:23:16,349 INFO /usr/local/bin/bench start
+2026-01-08 16:23:16,620 INFO /usr/local/bin/bench watch
+2026-01-08 16:23:16,626 INFO /usr/local/bin/bench worker
+2026-01-08 16:23:16,629 INFO /usr/local/bin/bench schedule
+2026-01-08 16:23:16,630 INFO /usr/local/bin/bench serve --port 8000
+2026-01-08 16:27:49,574 INFO /usr/local/bin/bench --site erpnext.local mariadb
+2026-01-08 16:28:08,016 INFO /usr/local/bin/bench --site erpnext.local mariadb
+2026-01-09 09:42:40,444 INFO /usr/local/bin/bench start
+2026-01-09 09:42:40,896 INFO /usr/local/bin/bench watch
+2026-01-09 09:42:40,901 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 09:42:40,905 INFO /usr/local/bin/bench worker
+2026-01-09 09:42:40,907 INFO /usr/local/bin/bench schedule
+2026-01-09 09:43:06,702 INFO /usr/local/bin/bench start
+2026-01-09 09:43:07,039 INFO /usr/local/bin/bench schedule
+2026-01-09 09:43:07,039 INFO /usr/local/bin/bench watch
+2026-01-09 09:43:07,041 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 09:43:07,053 INFO /usr/local/bin/bench worker
+2026-01-09 09:43:57,765 INFO /usr/local/bin/bench start
+2026-01-09 09:43:58,205 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 09:43:58,214 INFO /usr/local/bin/bench watch
+2026-01-09 09:43:58,226 INFO /usr/local/bin/bench schedule
+2026-01-09 09:43:58,230 INFO /usr/local/bin/bench worker
+2026-01-09 09:44:18,789 INFO /usr/local/bin/bench start
+2026-01-09 09:44:19,166 INFO /usr/local/bin/bench schedule
+2026-01-09 09:44:19,179 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 09:44:19,180 INFO /usr/local/bin/bench worker
+2026-01-09 09:44:19,182 INFO /usr/local/bin/bench watch
+2026-01-09 09:45:08,129 INFO /usr/local/bin/bench setup redis
+2026-01-09 09:45:14,769 INFO /usr/local/bin/bench start
+2026-01-09 09:45:15,137 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 09:45:15,137 INFO /usr/local/bin/bench schedule
+2026-01-09 09:45:15,141 INFO /usr/local/bin/bench watch
+2026-01-09 09:45:15,162 INFO /usr/local/bin/bench worker
+2026-01-09 09:46:34,906 INFO /usr/local/bin/bench start
+2026-01-09 09:46:35,328 INFO /usr/local/bin/bench schedule
+2026-01-09 09:46:35,333 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 09:46:35,343 INFO /usr/local/bin/bench watch
+2026-01-09 09:46:35,351 INFO /usr/local/bin/bench worker
+2026-01-09 09:47:50,933 INFO /usr/local/bin/bench start
+2026-01-09 09:47:51,319 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 09:47:51,324 INFO /usr/local/bin/bench worker
+2026-01-09 09:47:51,331 INFO /usr/local/bin/bench watch
+2026-01-09 09:47:51,344 INFO /usr/local/bin/bench schedule
+2026-01-09 09:51:26,999 INFO /usr/local/bin/bench start
+2026-01-09 09:51:27,418 INFO /usr/local/bin/bench watch
+2026-01-09 09:51:27,420 INFO /usr/local/bin/bench schedule
+2026-01-09 09:51:27,430 INFO /usr/local/bin/bench worker
+2026-01-09 09:51:27,434 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 09:53:03,865 INFO /usr/local/bin/bench setup redis
+2026-01-09 09:53:20,507 INFO /usr/local/bin/bench start
+2026-01-09 09:53:20,975 INFO /usr/local/bin/bench watch
+2026-01-09 09:53:20,976 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 09:53:20,978 INFO /usr/local/bin/bench schedule
+2026-01-09 09:53:20,983 INFO /usr/local/bin/bench worker
+2026-01-09 09:54:45,347 INFO /usr/local/bin/bench setup redis --yes
+2026-01-09 09:54:45,371 WARNING /usr/local/bin/bench setup redis --yes executed with exit code 2
+2026-01-09 09:54:51,104 INFO /usr/local/bin/bench start
+2026-01-09 09:54:51,501 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 09:54:51,504 INFO /usr/local/bin/bench watch
+2026-01-09 09:54:51,511 INFO /usr/local/bin/bench schedule
+2026-01-09 09:54:51,517 INFO /usr/local/bin/bench worker
+2026-01-09 09:54:59,836 INFO /usr/local/bin/bench stop
+2026-01-09 09:55:04,948 INFO /usr/local/bin/bench start
+2026-01-09 09:55:05,450 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 09:55:05,454 INFO /usr/local/bin/bench watch
+2026-01-09 09:55:05,463 INFO /usr/local/bin/bench schedule
+2026-01-09 09:55:05,468 INFO /usr/local/bin/bench worker
+2026-01-09 09:55:53,713 INFO /usr/local/bin/bench setup redis --yes
+2026-01-09 09:55:53,722 WARNING /usr/local/bin/bench setup redis --yes executed with exit code 2
+2026-01-09 09:57:21,499 INFO /usr/local/bin/bench start
+2026-01-09 09:57:21,951 INFO /usr/local/bin/bench worker
+2026-01-09 09:57:21,952 INFO /usr/local/bin/bench watch
+2026-01-09 09:57:21,959 INFO /usr/local/bin/bench schedule
+2026-01-09 09:57:21,961 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 09:59:02,661 INFO /usr/local/bin/bench setup redis
+2026-01-09 09:59:33,403 INFO /usr/local/bin/bench setup procfile
+2026-01-09 10:00:00,097 INFO /usr/local/bin/bench start
+2026-01-09 10:01:42,875 INFO /usr/local/bin/bench start
+2026-01-09 10:01:43,317 INFO /usr/local/bin/bench schedule
+2026-01-09 10:01:43,318 INFO /usr/local/bin/bench worker
+2026-01-09 10:01:43,321 INFO /usr/local/bin/bench watch
+2026-01-09 10:01:43,342 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 10:05:12,397 INFO /usr/local/bin/bench list
+2026-01-09 10:05:19,867 INFO /usr/local/bin/bench list-apps
+2026-01-09 10:06:38,294 INFO /usr/local/bin/bench --site dev.localhost list-apps
+2026-01-09 10:07:44,637 INFO /usr/local/bin/bench --site erpnext.local list-apps
+2026-01-09 10:08:36,019 INFO /usr/local/bin/bench start
+2026-01-09 10:08:36,555 INFO /usr/local/bin/bench schedule
+2026-01-09 10:08:36,555 INFO /usr/local/bin/bench watch
+2026-01-09 10:08:36,561 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 10:08:36,577 INFO /usr/local/bin/bench worker
+2026-01-09 11:10:29,184 INFO /usr/local/bin/bench start
+2026-01-09 11:10:29,803 INFO /usr/local/bin/bench watch
+2026-01-09 11:10:29,806 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 11:10:29,815 INFO /usr/local/bin/bench worker
+2026-01-09 11:10:29,842 INFO /usr/local/bin/bench schedule
+2026-01-09 11:11:55,241 INFO /usr/local/bin/bench start
+2026-01-09 11:11:55,541 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 11:11:55,545 INFO /usr/local/bin/bench schedule
+2026-01-09 11:11:55,554 INFO /usr/local/bin/bench watch
+2026-01-09 11:11:55,557 INFO /usr/local/bin/bench worker
+2026-01-09 11:12:51,883 INFO /usr/local/bin/bench start
+2026-01-09 11:12:52,280 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 11:12:52,281 INFO /usr/local/bin/bench watch
+2026-01-09 11:12:52,292 INFO /usr/local/bin/bench worker
+2026-01-09 11:12:52,292 INFO /usr/local/bin/bench schedule
+2026-01-09 11:35:10,185 INFO /usr/local/bin/bench --site erpnext.local list-apps
+2026-01-09 11:35:54,826 INFO /usr/local/bin/bench start
+2026-01-09 11:35:55,295 INFO /usr/local/bin/bench watch
+2026-01-09 11:35:55,308 INFO /usr/local/bin/bench schedule
+2026-01-09 11:35:55,318 INFO /usr/local/bin/bench worker
+2026-01-09 11:35:55,318 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 11:37:48,431 INFO /usr/local/bin/bench start
+2026-01-09 11:37:48,894 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 11:37:48,909 INFO /usr/local/bin/bench watch
+2026-01-09 11:37:48,929 INFO /usr/local/bin/bench worker
+2026-01-09 11:37:48,936 INFO /usr/local/bin/bench schedule
+2026-01-09 11:42:50,041 INFO /usr/local/bin/bench --site erpnext.local console
+2026-01-09 11:48:21,645 INFO /usr/local/bin/bench restart
+2026-01-09 11:48:25,537 INFO /usr/local/bin/bench star
+2026-01-09 11:48:29,442 INFO /usr/local/bin/bench start
+2026-01-09 11:48:29,894 INFO /usr/local/bin/bench worker
+2026-01-09 11:48:29,907 INFO /usr/local/bin/bench watch
+2026-01-09 11:48:29,910 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 11:48:29,913 INFO /usr/local/bin/bench schedule
+2026-01-09 12:59:25,648 INFO /usr/local/bin/bench set-config -g developer_mode 1
+2026-01-09 12:59:31,046 INFO /usr/local/bin/bench clear-cache
+2026-01-09 12:59:35,388 INFO /usr/local/bin/bench restart
+2026-01-09 12:59:39,485 INFO /usr/local/bin/bench start
+2026-01-09 12:59:39,782 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 12:59:39,786 INFO /usr/local/bin/bench watch
+2026-01-09 12:59:39,792 INFO /usr/local/bin/bench schedule
+2026-01-09 12:59:39,796 INFO /usr/local/bin/bench worker
+2026-01-09 13:02:52,141 INFO /usr/local/bin/bench --site erpnext.local console
+2026-01-09 13:04:24,403 INFO /usr/local/bin/bench --site erpnext.local console
+2026-01-09 15:16:59,208 INFO /usr/local/bin/bench new-app koperasi_app
+2026-01-09 15:16:59,221 LOG creating new app koperasi_app
+2026-01-09 15:17:51,107 LOG Installing koperasi_app
+2026-01-09 15:17:51,109 DEBUG cd /home/wicaksana/frappe-bench && uv pip install --quiet --upgrade -e /home/wicaksana/frappe-bench/apps/koperasi_app  --python /home/wicaksana/frappe-bench/env/bin/python
+2026-01-09 15:17:52,180 DEBUG bench build --app koperasi_app
+2026-01-09 15:17:52,290 INFO /usr/local/bin/bench build --app koperasi_app
+2026-01-09 15:18:03,429 INFO /usr/local/bin/bench site
+2026-01-09 15:18:07,291 INFO /usr/local/bin/bench sites
+2026-01-09 15:18:50,753 INFO /usr/local/bin/bench sites
+2026-01-09 15:19:44,788 INFO /usr/local/bin/bench --site erpnext.local install-app koperasi_app
+2026-01-09 15:21:02,538 INFO /usr/local/bin/bench start
+2026-01-09 15:21:02,853 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 15:21:02,858 INFO /usr/local/bin/bench worker
+2026-01-09 15:21:02,859 INFO /usr/local/bin/bench watch
+2026-01-09 15:21:02,871 INFO /usr/local/bin/bench schedule
+2026-01-09 15:21:52,599 INFO /usr/local/bin/bench start
+2026-01-09 15:21:52,829 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 15:21:52,837 INFO /usr/local/bin/bench schedule
+2026-01-09 15:21:52,843 INFO /usr/local/bin/bench worker
+2026-01-09 15:21:52,851 INFO /usr/local/bin/bench watch
+2026-01-09 15:22:35,023 INFO /usr/local/bin/bench --site erpnext.local clear-cache
+2026-01-09 15:22:45,820 INFO /usr/local/bin/bench --site erpnext.local install-app koperasi_app
+2026-01-09 15:26:07,040 INFO /usr/local/bin/bench start
+2026-01-09 15:26:07,373 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 15:26:07,373 INFO /usr/local/bin/bench worker
+2026-01-09 15:26:07,379 INFO /usr/local/bin/bench schedule
+2026-01-09 15:26:07,385 INFO /usr/local/bin/bench watch
+2026-01-09 15:54:33,712 INFO /usr/local/bin/bench start
+2026-01-09 15:54:34,008 INFO /usr/local/bin/bench watch
+2026-01-09 15:54:34,015 INFO /usr/local/bin/bench worker
+2026-01-09 15:54:34,015 INFO /usr/local/bin/bench schedule
+2026-01-09 15:54:34,023 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 15:55:07,379 INFO /usr/local/bin/bench restart
+2026-01-09 15:55:20,787 INFO /usr/local/bin/bench clear-cache
+2026-01-09 15:55:24,907 INFO /usr/local/bin/bench restart
+2026-01-09 15:55:27,619 INFO /usr/local/bin/bench start
+2026-01-09 15:55:27,869 INFO /usr/local/bin/bench serve --port 8000
+2026-01-09 15:55:27,874 INFO /usr/local/bin/bench schedule
+2026-01-09 15:55:27,874 INFO /usr/local/bin/bench worker
+2026-01-09 15:55:27,888 INFO /usr/local/bin/bench watch
+2026-01-09 16:44:24,762 INFO /usr/local/bin/bench list-apps
+2026-01-10 23:27:34,679 INFO /usr/local/bin/bench start
+2026-01-10 23:27:35,296 INFO /usr/local/bin/bench serve --port 8000
+2026-01-10 23:27:35,305 INFO /usr/local/bin/bench watch
+2026-01-10 23:27:35,310 INFO /usr/local/bin/bench worker
+2026-01-10 23:27:35,334 INFO /usr/local/bin/bench schedule
+2026-01-10 23:30:02,493 INFO /usr/local/bin/bench start
+2026-01-10 23:30:02,950 INFO /usr/local/bin/bench serve --port 8000
+2026-01-10 23:30:02,975 INFO /usr/local/bin/bench watch
+2026-01-10 23:30:02,977 INFO /usr/local/bin/bench worker
+2026-01-10 23:30:02,981 INFO /usr/local/bin/bench schedule
+2026-01-10 23:31:10,546 INFO /usr/local/bin/bench start
+2026-01-10 23:31:10,990 INFO /usr/local/bin/bench schedule
+2026-01-10 23:31:11,014 INFO /usr/local/bin/bench watch
+2026-01-10 23:31:11,020 INFO /usr/local/bin/bench worker
+2026-01-10 23:31:11,025 INFO /usr/local/bin/bench serve --port 8000
+2026-01-10 23:50:02,120 INFO /usr/local/bin/bench restart
+2026-01-10 23:50:03,615 INFO /usr/local/bin/bench clear-cache
+2026-01-10 23:50:08,830 INFO /usr/local/bin/bench start
+2026-01-10 23:50:09,295 INFO /usr/local/bin/bench serve --port 8000
+2026-01-10 23:50:09,304 INFO /usr/local/bin/bench watch
+2026-01-10 23:50:09,323 INFO /usr/local/bin/bench schedule
+2026-01-10 23:50:09,332 INFO /usr/local/bin/bench worker
+2026-01-12 09:57:31,007 INFO /usr/local/bin/bench start
+2026-01-12 09:57:31,329 INFO /usr/local/bin/bench serve --port 8000
+2026-01-12 09:57:31,331 INFO /usr/local/bin/bench schedule
+2026-01-12 09:57:31,332 INFO /usr/local/bin/bench worker
+2026-01-12 09:57:31,335 INFO /usr/local/bin/bench watch
+2026-01-12 09:57:47,996 INFO /usr/local/bin/bench start
+2026-01-12 09:57:48,218 INFO /usr/local/bin/bench serve --port 8000
+2026-01-12 09:57:48,222 INFO /usr/local/bin/bench watch
+2026-01-12 09:57:48,229 INFO /usr/local/bin/bench worker
+2026-01-12 09:57:48,229 INFO /usr/local/bin/bench schedule
+2026-01-12 10:19:01,743 INFO /usr/local/bin/bench --site adakoperasi list-apps
+2026-01-12 10:19:11,688 INFO /usr/local/bin/bench --site list-apps
+2026-01-12 10:20:27,346 INFO /usr/local/bin/bench list-sites
+2026-01-12 10:20:36,247 INFO /usr/local/bin/bench list-sites
+2026-01-12 10:20:48,283 INFO /usr/local/bin/bench list sites
+2026-01-12 10:21:00,747 INFO /usr/local/bin/bench frappe --help
+2026-01-12 10:21:23,525 INFO /usr/local/bin/bench list-sites
+2026-01-12 10:22:34,400 INFO /usr/local/bin/bench --site erpnext.local frappe installed-apps
+2026-01-12 10:23:47,315 INFO /usr/local/bin/bench --site erpnext.local frappe installed-apps
+2026-01-12 10:23:56,440 INFO /usr/local/bin/bench --site erpnext.local console
+2026-01-12 11:13:40,867 INFO /usr/local/bin/bench start
+2026-01-12 11:13:41,188 INFO /usr/local/bin/bench schedule
+2026-01-12 11:13:41,195 INFO /usr/local/bin/bench serve --port 8000
+2026-01-12 11:13:41,198 INFO /usr/local/bin/bench worker
+2026-01-12 11:13:41,199 INFO /usr/local/bin/bench watch
+2026-01-13 10:07:44,340 INFO /usr/local/bin/bench start
+2026-01-13 10:07:44,743 INFO /usr/local/bin/bench schedule
+2026-01-13 10:07:44,772 INFO /usr/local/bin/bench worker
+2026-01-13 10:07:44,774 INFO /usr/local/bin/bench watch
+2026-01-13 10:07:44,813 INFO /usr/local/bin/bench serve --port 8000
+2026-01-13 13:17:15,605 INFO /usr/local/bin/bench start
+2026-01-13 13:17:16,048 INFO /usr/local/bin/bench serve --port 8000
+2026-01-13 13:17:16,064 INFO /usr/local/bin/bench schedule
+2026-01-13 13:17:16,081 INFO /usr/local/bin/bench worker
+2026-01-13 13:17:16,082 INFO /usr/local/bin/bench watch

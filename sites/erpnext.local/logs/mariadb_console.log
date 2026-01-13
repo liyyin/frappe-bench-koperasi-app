@@ -1,0 +1,5 @@
+_HiStOrY_V2_
+SHOW\040TABLES;
+SELECT\040name,\040email,\040first_name\040FROM\040`tabUser`;
+SELECT\040*\040FROM\040'tabUser';
+SELECT\040*\040FROM\040`tabUser`;
